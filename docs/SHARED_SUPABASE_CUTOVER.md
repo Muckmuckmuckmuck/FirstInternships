@@ -3,9 +3,9 @@ Scope updated 2026-12-20: Unreserved and United Blackhorse are excluded. Do not 
 
 ## Current state
 - Destination: existing active FirstInternships project. Its public tables, Auth users, Storage and API configuration remain unchanged.
-- Source: inactive Prepalyst project; restore initiated. Do not delete or pause it before successful data verification and cutover.
-- Staged: private `prepalyst` schema in destination; 34 empty application tables reconstructed from the repository's Prisma SQL migrations with the private search path. No user/content data has been moved. Anonymous, authenticated and service API roles have no schema usage; RLS enabled on all 34 tables. Original FirstInternships public tables and their API permissions remain unchanged.
-- No live site connection strings or other production hosting configuration have been changed.
+- Source: restored Prepalyst project; status ACTIVE_HEALTHY. Exact source counts include 36 Auth.js users, 1,628 problems, 146 submissions, 6,298 problem relationships, and 19 Prisma migration-history rows. No Supabase Auth users or stored objects. Do not delete or pause it before successful data verification and cutover.
+- Staged: private `prepalyst` schema in destination; 34 empty application tables plus the protected Prisma migration-history table reconstructed from the repository's Prisma SQL migrations with the private search path. No user/content data has been moved. Anonymous, authenticated and service API roles have no schema usage; RLS enabled on all 35 tables. Application index definitions match the recovered source; four array columns have tighter NOT NULL/default constraints in the current repo, and exact source null counts are zero. Original FirstInternships public tables and their API permissions remain unchanged.
+- No live site connection strings or other production hosting configuration have been changed. A temporary private transfer mechanism was rejected by security review; no source export schema or temporary role was created. Explicit authorization required for account/credential data transfer.
 
 ## Isolation model
 - FirstInternships stays in its existing public schema with all existing Supabase Auth IDs, policies, consent and resume storage routes unchanged.

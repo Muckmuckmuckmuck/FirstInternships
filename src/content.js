@@ -1,3 +1,4 @@
+import { DECEMBER_2026_PROGRAMS } from "./employers-december-2026-expansion.js";
 import { ADDITIONAL_FIELDS, ADDITIONAL_GUIDES, ADDITIONAL_PROGRAMS, TOPICS as BASE_TOPICS } from "./expanded-content.js";
 import { NEW_PROGRAMS } from "./inventory-expansion.js";
 import { VARIETY_PROGRAMS } from "./variety-expansion.js";
@@ -101,6 +102,7 @@ export const TOPICS = [
       "secretariat-forensic-accounting-intern-summer-2027",
       "aclu-national-security-undergraduate-intern-summer-2027",
       "hextronics-intern-summer-2027",
+      ...DECEMBER_2026_PROGRAMS.map(program => program.id),
     ] }
     : topic),
   ENVIRONMENT_CONSERVATION_TOPIC,
@@ -319,6 +321,7 @@ export const PROGRAMS = [
   ...EMPLOYERS_AI_SOFTWARE_WAVE_29_PROGRAMS,
   ...EMPLOYERS_DESIGN_BUSINESS_ENGINEERING_WAVE_30_PROGRAMS,
   ...EMPLOYERS_PUBLIC_CONSULTING_OPERATIONS_WAVE_31_PROGRAMS,
+  ...DECEMBER_2026_PROGRAMS,
   ...LAB_PROGRAMS,
   ...RESEARCH_PROGRAMS_2,
   ...PUBLIC_PROGRAMS,

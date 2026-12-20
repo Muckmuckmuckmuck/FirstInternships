@@ -639,8 +639,8 @@ test("every built page contains crawlable content and unique SEO metadata", asyn
 test("sitemap matches maintained pages and legacy pages cannot leak into the build", async () => {
   const sitemap = await readFile("dist/sitemap.xml", "utf8");
   assert.ok(!sitemap.includes("/saved")); assert.ok(!sitemap.includes("/compare")); assert.ok(!sitemap.includes("/account")); assert.ok(!sitemap.includes("/404")); assert.ok(!sitemap.includes("high-school"));
-  assert.ok(sitemap.includes(`<loc>${SITE}/</loc><lastmod>2026-11-14</lastmod>`), "homepage freshness should reflect the current content release");
-  assert.ok(sitemap.includes(`<loc>${SITE}/internships</loc><lastmod>2026-11-14</lastmod>`), "directory freshness should reflect the current search release");
+  assert.ok(sitemap.includes(`<loc>${SITE}/</loc><lastmod>2026-12-20</lastmod>`), "homepage freshness should reflect the current content release");
+  assert.ok(sitemap.includes(`<loc>${SITE}/internships</loc><lastmod>2026-12-20</lastmod>`), "directory freshness should reflect the current search release");
   for (const lastmod of [...sitemap.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map(match => match[1])) assert.ok(Date.parse(`${lastmod}T00:00:00Z`) <= Date.now(), `future sitemap lastmod: ${lastmod}`);
   for (const route of ROUTES.filter(r => !["/saved", "/compare", "/account", "/404"].includes(r))) assert.ok(sitemap.includes(`<loc>${SITE}${route}</loc>`));
   for (const program of PROGRAMS) assert.ok(sitemap.includes(`<loc>${SITE}${programPath(program)}</loc><lastmod>${program.updated || program.verified}</lastmod>`));
@@ -1932,7 +1932,7 @@ test("October 18 marketing wave adds current brand, communications, media and ag
   assert.ok(existing.every(program => program.guideSlugs.includes("how-to-get-a-marketing-or-advertising-internship")));
 
   const field = FIELDS.find(item => item.id === "marketing");
-  assert.equal(PROGRAMS.filter(program => program.fields.includes("marketing")).length, 22);
+  assert.equal(PROGRAMS.filter(program => program.fields.includes("marketing")).length, 23);
   assert.ok(field.guideSlugs.includes("how-to-get-a-marketing-or-advertising-internship"));
   const guide = GUIDES.find(item => item.slug === "how-to-get-a-marketing-or-advertising-internship");
   assert.ok(guide);
@@ -2406,7 +2406,7 @@ test("October 23 logistics wave expands sourced pathways and improves the existi
   const field = FIELDS.find(item => item.id === "operations");
   assert.match(field.title, /^\d+ Supply Chain & Logistics Internships$/);
   assert.ok(field.guideSlugs.includes(guide.slug));
-  assert.equal(PROGRAMS.filter(program => program.fields.includes("operations")).length, 156);
+  assert.equal(PROGRAMS.filter(program => program.fields.includes("operations")).length, 157);
   const html = await readFile(`dist${fieldPath(field)}.html`, "utf8");
   for (const text of ["Search within these opportunities", "Only confirmed paid programs", guide.title, "Union Pacific"]) assert.ok(html.includes(text), text);
 });

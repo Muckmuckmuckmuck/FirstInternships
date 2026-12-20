@@ -117,6 +117,7 @@ function lastmodForRoute(route) {
   if (explicit) return explicit;
   return VERIFIED;
 }
+await writeFile(join(out, "mobile-catalog.json"), JSON.stringify({ schemaVersion: 1, programs: PROGRAMS.map(({id,company,title,years,yearLabel,fields,pay,location,mode,summary,eligibility,timing,status,url,verified}) => ({id,company,title,years,yearLabel,fields,pay,location,mode,summary,eligibility,timing,status,url,verified})) }));
 const generatedPublic = {
   "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...crawlable, "/privacy", "/terms"].map(route => `<url><loc>${SITE}${route}</loc><lastmod>${lastmodForRoute(route)}</lastmod></url>`).join("")}</urlset>`,
   // Crawl stats (Nov 2026) showed about a quarter of Googlebot's requests going

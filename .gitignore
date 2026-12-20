@@ -16,3 +16,10 @@ scripts/out/
 src/firmsData.js
 docs/firms-seed*.csv
 .env*
+
+# Generated native iOS resources and project
+ios/Resources/catalog.json
+ios/*.xcodeproj/
+ios/build/
+
+ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png
